@@ -1,7 +1,7 @@
 {
   "name": "Urinary tract infection (UTI)",
   "subtitle": "Bladder infection",
-  "icon": "images/urinary-tract.svg",
+  "icon": "urinary-tract.svg",
   "minutes": 3,
   "surveyName": "my UTI",
   "approval": { "approvedBy": "", "approvedDate": "" },
@@ -12,7 +12,7 @@
   "pages": [
     {
       "title": "What is a UTI?",
-      "image": "images/urinary-tract.svg",
+      "image": "urinary-tract.svg",
       "imageAlt": "The urinary tract, with bacteria in the bladder",
       "points": [
         "A UTI is an infection caused by bacteria in the urinary tract.",
@@ -31,7 +31,7 @@
     },
     {
       "title": "How antibiotics treat a UTI",
-      "image": "images/antibiotics.svg",
+      "image": "antibiotics.svg",
       "imageStyle": "wide",
       "imageAlt": "Antibiotics kill bacteria. Antibiotics do not work on viruses.",
       "points": [
@@ -51,7 +51,7 @@
     },
     {
       "title": "What to expect",
-      "image": "images/timeline-uti.svg",
+      "image": "timeline-uti.svg",
       "imageStyle": "wide",
       "imageAlt": "Symptoms improve within 1 to 3 days of starting antibiotics; keep taking every dose until finished",
       "points": [
@@ -71,7 +71,7 @@
     },
     {
       "title": "Caring for yourself at home",
-      "image": "images/water.svg",
+      "image": "water.svg",
       "imageAlt": "A glass of water",
       "points": [
         "Drink plenty of water to help flush bacteria from the bladder.",
@@ -90,7 +90,7 @@
     },
     {
       "title": "Your next steps",
-      "image": "images/discharge-papers.svg",
+      "image": "discharge-papers.svg",
       "imageAlt": "Your discharge papers",
       "points": [
         "Follow up with your doctor as your discharge papers instruct.",

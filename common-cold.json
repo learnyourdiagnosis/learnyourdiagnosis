@@ -1,7 +1,7 @@
 {
   "name": "Common cold (URI)",
   "subtitle": "Upper respiratory infection",
-  "icon": "images/virus.svg",
+  "icon": "virus.svg",
   "minutes": 3,
   "surveyName": "my cold",
   "approval": { "approvedBy": "", "approvedDate": "" },
@@ -12,7 +12,7 @@
   "pages": [
     {
       "title": "What is a cold?",
-      "image": "images/virus.svg",
+      "image": "virus.svg",
       "imageAlt": "A virus",
       "points": [
         "A cold is an infection of the nose, throat, and upper airways caused by a virus. There are hundreds of different viruses that can cause the common cold.",
@@ -32,7 +32,7 @@
     },
     {
       "title": "Why antibiotics are not used",
-      "image": "images/antibiotics.svg",
+      "image": "antibiotics.svg",
       "imageStyle": "wide",
       "imageAlt": "Antibiotics kill bacteria. Antibiotics do not work on viruses.",
       "points": [
@@ -53,7 +53,7 @@
     },
     {
       "title": "What to expect",
-      "image": "images/timeline-common-cold.svg",
+      "image": "timeline-common-cold.svg",
       "imageStyle": "wide",
       "imageAlt": "Symptoms are worst in the first days, improve by day 7 to 10, and a cough may last 2 to 3 weeks",
       "points": [
@@ -73,7 +73,7 @@
     },
     {
       "title": "Feeling better at home",
-      "image": "images/water.svg",
+      "image": "water.svg",
       "imageAlt": "A glass of water",
       "points": [
         "Rest and drink plenty of fluids as your body heals from this infection.",
@@ -92,7 +92,7 @@
     },
     {
       "title": "Preventing the spread",
-      "image": "images/handwashing.svg",
+      "image": "handwashing.svg",
       "imageAlt": "A faucet and soap for washing hands",
       "points": [
         "Wash your hands often with soap and water, especially after coughing, sneezing, or blowing your nose.",
@@ -111,7 +111,7 @@
     },
     {
       "title": "Your next steps",
-      "image": "images/discharge-papers.svg",
+      "image": "discharge-papers.svg",
       "imageAlt": "Your discharge papers",
       "points": [
         "Follow up with your doctor as your discharge papers instruct.",

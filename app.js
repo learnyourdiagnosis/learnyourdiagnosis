@@ -1,5 +1,5 @@
 /* Learn Your Diagnosis
-   Loads lessons/catalog.json, then each live lesson from lessons/<id>.json.
+   Loads catalog.json, then each live lesson from <id>.json.
    Lesson content lives only in those JSON files; this file does not need editing to add a lesson.
    Direct links: https://learnyourdiagnosis.com/#<lesson-id>
    Physician preview of a lesson not yet live: https://learnyourdiagnosis.com/?preview=<lesson-id> */
@@ -37,7 +37,7 @@
 
     Promise.all([
       getJSON('config.json').catch(function () { return { survey: { enabled: false } }; }),
-      getJSON('lessons/catalog.json')
+      getJSON('catalog.json')
     ]).then(function (res) {
       CONFIG = res[0] || CONFIG;
       CATALOG = res[1] || CATALOG;
@@ -46,8 +46,8 @@
         wanted.push({ id: PREVIEW, specialty: 'Preview', status: 'preview' });
       }
       return Promise.all(wanted.map(function (meta) {
-        return getJSON('lessons/' + meta.id + '.json').then(function (data) {
-          if (!data || !Array.isArray(data.pages)) throw new Error('lessons/' + meta.id + '.json has no pages');
+        return getJSON(meta.id + '.json').then(function (data) {
+          if (!data || !Array.isArray(data.pages)) throw new Error(meta.id + '.json has no pages');
           data.id = meta.id; data.specialty = meta.specialty || 'General'; data.status = meta.status;
           return data;
         }).catch(function (err) { console.error('[Learn Your Diagnosis] Skipped lesson:', err.message); return null; });
@@ -97,7 +97,7 @@
       '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   }
   function brand() {
-    return '<button class="brand" data-go="home" aria-label="Learn Your Diagnosis home"><img src="images/favicon.svg" alt="">Learn Your Diagnosis</button>';
+    return '<button class="brand" data-go="home" aria-label="Learn Your Diagnosis home"><img src="favicon.svg" alt="">Learn Your Diagnosis</button>';
   }
   function topBar(page, label) {
     var t = LESSONS[S.id], n = t.pages.length;

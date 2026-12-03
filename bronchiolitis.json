@@ -1,7 +1,7 @@
 {
   "name": "Bronchiolitis",
   "subtitle": "For parents and caregivers",
-  "icon": "images/airways.svg",
+  "icon": "airways.svg",
   "minutes": 3,
   "surveyName": "my child's bronchiolitis",
   "approval": { "approvedBy": "", "approvedDate": "" },
@@ -12,7 +12,7 @@
   "pages": [
     {
       "title": "What is bronchiolitis?",
-      "image": "images/airways.svg",
+      "image": "airways.svg",
       "imageAlt": "The lungs, with swelling in the smallest airways",
       "points": [
         "Bronchiolitis is a lung infection that is common in babies and young children, especially in the winter.",
@@ -31,7 +31,7 @@
     },
     {
       "title": "Why antibiotics are not used",
-      "image": "images/antibiotics.svg",
+      "image": "antibiotics.svg",
       "imageStyle": "wide",
       "imageAlt": "Antibiotics kill bacteria. Antibiotics do not work on viruses.",
       "points": [
@@ -51,7 +51,7 @@
     },
     {
       "title": "What to expect",
-      "image": "images/timeline-bronchiolitis.svg",
+      "image": "timeline-bronchiolitis.svg",
       "imageStyle": "wide",
       "imageAlt": "Symptoms build and are usually worst around day 4 to 5, then slowly improve",
       "points": [
@@ -71,7 +71,7 @@
     },
     {
       "title": "Clearing your child's nose",
-      "image": "images/bulb-syringe.svg",
+      "image": "bulb-syringe.svg",
       "imageAlt": "A bulb syringe and saline drops",
       "points": [
         "Babies breathe mostly through their nose, so a stuffy nose can make breathing and feeding harder.",
@@ -90,7 +90,7 @@
     },
     {
       "title": "Fluids and fever medicine",
-      "image": "images/fluids-fever.svg",
+      "image": "fluids-fever.svg",
       "imageAlt": "A baby bottle and a fever medicine bottle",
       "points": [
         "Offer small amounts to drink often. Small, frequent feedings are easier when breathing is hard.",
@@ -109,7 +109,7 @@
     },
     {
       "title": "Your next steps",
-      "image": "images/discharge-papers.svg",
+      "image": "discharge-papers.svg",
       "imageAlt": "Your discharge papers",
       "points": [
         "Make a follow-up appointment with your child's doctor, as your discharge papers instruct.",

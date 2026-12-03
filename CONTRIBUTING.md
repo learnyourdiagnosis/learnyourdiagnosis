@@ -4,7 +4,7 @@ Anyone can propose a lesson, from any specialty. Nothing appears on the site unt
 
 ## 1. Write the lesson
 
-1. Copy `lessons/TEMPLATE.json` and name the copy after the condition, in lowercase with dashes, for example `ectopic-pregnancy.json`. That name (without `.json`) is the lesson's id.
+1. Copy `TEMPLATE.json` and name the copy after the condition, in lowercase with dashes, for example `ectopic-pregnancy.json`. That name (without `.json`) is the lesson's id.
 2. Fill in every field. You can write the lesson by hand or ask an AI assistant to fill in the template, but a clinician must check every word.
 3. Keep each page to three or four short key points and one question with three answer choices. Exactly one choice has `"correct": true`. Every choice needs feedback explaining why it is right or wrong.
 4. End with the "Your next steps" page from the template, which directs patients to their discharge papers.
@@ -18,7 +18,7 @@ Anyone can propose a lesson, from any specialty. Nothing appears on the site unt
 
 ## 2. Add pictures (optional)
 
-Put SVG images in `images/` and reference them in the lesson as `images/your-file.svg`. Every image needs an `imageAlt` description. Use `"imageStyle": "wide"` for banner-style pictures such as timelines. You can also reuse existing images, like `images/discharge-papers.svg`.
+Add SVG images to the repository and reference them in the lesson by file name, for example `"image": "your-picture.svg"`. Every image needs an `imageAlt` description. Use `"imageStyle": "wide"` for banner-style pictures such as timelines. You can reuse existing images, like `discharge-papers.svg`.
 
 ## 3. Submit it for review
 
@@ -36,8 +36,8 @@ The reviewer checks:
 - [ ] Reading level and tone are appropriate for patients
 - [ ] `approval.approvedBy` and `approval.approvedDate` are filled in
 
-To try the lesson before it goes live, a site admin can merge it with `"status": "draft"` in `lessons/catalog.json`. It can then be previewed at `https://learnyourdiagnosis.com/?preview=<lesson-id>`, and it is not listed on the home page.
+To try the lesson before it goes live, a site admin can merge it and add it to `catalog.json` with `"status": "draft"`. It can then be previewed at `https://learnyourdiagnosis.com/?preview=<lesson-id>`, and it is not listed on the home page.
 
 ## 5. Go live
 
-When approved, a site admin adds the lesson to `lessons/catalog.json` with `"status": "live"` and the right `"specialty"` (for example `"Pediatrics"`, `"OB/GYN"`, `"General"`). Lessons appear on the home page grouped by specialty.
+When approved, a site admin changes the lesson's `"status"` in `catalog.json` to `"live"` and sets the right `"specialty"` (for example `"Pediatrics"`, `"OB/GYN"`, `"General"`). Lessons appear on the home page grouped by specialty.

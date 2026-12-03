@@ -1,7 +1,7 @@
 {
   "name": "Condition name (as patients would recognize it)",
   "subtitle": "Short description, for example: For parents and caregivers",
-  "icon": "images/your-icon.svg",
+  "icon": "your-icon.svg",
   "minutes": 3,
   "surveyName": "my condition name",
   "approval": { "approvedBy": "Physician name, MD", "approvedDate": "YYYY-MM-DD" },
@@ -12,7 +12,7 @@
   "pages": [
     {
       "title": "Page title",
-      "image": "images/your-image.svg",
+      "image": "your-image.svg",
       "imageAlt": "A short description of the picture, read aloud by screen readers",
       "points": [
         "First key point, one or two short sentences.",
@@ -31,7 +31,7 @@
     },
     {
       "title": "Your next steps",
-      "image": "images/discharge-papers.svg",
+      "image": "discharge-papers.svg",
       "imageAlt": "Your discharge papers",
       "points": [
         "Follow up with your doctor as your discharge papers instruct.",
