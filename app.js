@@ -1,6 +1,7 @@
 /* Learn Your Diagnosis
-   Loads catalog.json, then each live lesson from <id>.json.
+   Loads catalog.json, then each live lesson from <id>.json (all files sit at the top level).
    Lesson content lives only in those JSON files; this file does not need editing to add a lesson.
+   A lesson with "language": "es" shows all buttons and labels in Spanish.
    Direct links: https://learnyourdiagnosis.com/#<lesson-id>
    Physician preview of a lesson not yet live: https://learnyourdiagnosis.com/?preview=<lesson-id> */
 (function () {
@@ -15,6 +16,45 @@
   var S = { id: null, screen: 0, results: [] };
   var canSpeak = 'speechSynthesis' in window;
   var speaking = false;
+  var voices = [];
+
+  /* ---------- Screen text in each language ---------- */
+  var TEXT = {
+    en: {
+      speech: 'en-US', page: 'Page {n} of {total}', complete: 'Complete', listen: 'Listen', stop: 'Stop',
+      minutes: 'About {n} minutes', howTitle: 'How it works:',
+      how: 'Each page covers a few key points, followed by one question focused on an important learning point.',
+      start: 'Start lesson', otherLesson: 'Choose a different lesson', next: 'Continue', back: 'Back',
+      question: 'Question', correct: 'Correct.', answerIs: 'The correct answer is: ', reviewPage: 'Review this page again',
+      summary: 'Summary', done: 'You have completed the lesson', of: 'of', answered: 'questions answered correctly',
+      tagOk: '✓ Correct', tagMiss: 'Worth reviewing', keyPoints: 'Key points to remember',
+      questionsTitle: 'Questions?', questionsText: 'Please ask your nurse or care team before you leave.',
+      restart: 'Review the lesson again', another: 'Choose another lesson', improve: 'Help us improve',
+      choice: 'Choice', draft: '<b>Draft preview.</b> This lesson is not yet approved and is not listed on the site.',
+      home: 'Learn Your Diagnosis home',
+      disclaimer: 'Learn Your Diagnosis provides general education about common emergency department diagnoses. It does not replace your discharge instructions or advice from your healthcare provider.'
+    },
+    es: {
+      speech: 'es-US', page: 'Página {n} de {total}', complete: 'Completado', listen: 'Escuchar', stop: 'Detener',
+      minutes: 'Aproximadamente {n} minutos', howTitle: 'Cómo funciona:',
+      how: 'Cada página presenta algunos puntos clave, seguidos de una pregunta sobre un punto importante.',
+      start: 'Comenzar la lección', otherLesson: 'Elegir otra lección', next: 'Continuar', back: 'Atrás',
+      question: 'Pregunta', correct: 'Correcto.', answerIs: 'La respuesta correcta es: ', reviewPage: 'Volver a ver esta página',
+      summary: 'Resumen', done: 'Ha completado la lección', of: 'de', answered: 'preguntas respondidas correctamente',
+      tagOk: '✓ Correcto', tagMiss: 'Para repasar', keyPoints: 'Puntos clave para recordar',
+      questionsTitle: '¿Tiene preguntas?', questionsText: 'Hable con su enfermera o con el equipo médico antes de irse.',
+      restart: 'Repasar la lección', another: 'Elegir otra lección', improve: 'Ayúdenos a mejorar',
+      choice: 'Opción', draft: '<b>Vista previa del borrador.</b> Esta lección aún no ha sido aprobada y no aparece en el sitio.',
+      home: 'Inicio de Learn Your Diagnosis',
+      disclaimer: 'Learn Your Diagnosis ofrece información general sobre diagnósticos comunes en la sala de emergencias. No reemplaza sus instrucciones de alta ni los consejos de su proveedor de salud.'
+    }
+  };
+  function lang() { var t = S.id && LESSONS[S.id]; return (t && TEXT[t.language]) ? t.language : 'en'; }
+  function T(key, vars) {
+    var s = TEXT[lang()][key] || TEXT.en[key] || '';
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
+    return s;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -97,18 +137,18 @@
       '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   }
   function brand() {
-    return '<button class="brand" data-go="home" aria-label="Learn Your Diagnosis home"><img src="favicon.svg" alt="">Learn Your Diagnosis</button>';
+    return '<button class="brand" data-go="home" aria-label="' + esc(T('home')) + '"><img src="favicon.svg" alt="">Learn Your Diagnosis</button>';
   }
   function topBar(page, label) {
     var t = LESSONS[S.id], n = t.pages.length;
-    var listen = canSpeak ? '<button class="listen" id="listen" aria-pressed="' + speaking + '">' + speakerIcon() + ' ' + (speaking ? 'Stop' : 'Listen') + '</button>' : '';
+    var listen = canSpeak ? '<button class="listen" id="listen" aria-pressed="' + speaking + '">' + speakerIcon() + ' ' + esc(speaking ? T('stop') : T('listen')) + '</button>' : '';
     var prog = '';
     if (page !== null) {
       var bars = t.pages.map(function (_, i) { return '<span class="' + (i < page ? 'on' : '') + '"></span>'; }).join('');
-      prog = '<div class="progress"><span class="label">' + esc(label || ('Page ' + page + ' of ' + n)) + '</span>' +
+      prog = '<div class="progress"><span class="label">' + esc(label || T('page', { n: page, total: n })) + '</span>' +
         '<div class="bar" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))" aria-hidden="true">' + bars + '</div></div>';
     }
-    var draft = t.status === 'preview' ? '<p class="draft"><b>Draft preview.</b> This lesson is not yet approved and is not listed on the site.</p>' : '';
+    var draft = t.status === 'preview' ? '<p class="draft">' + T('draft') + '</p>' : '';
     return '<div class="top">' + brand() + listen + '</div>' + draft + prog;
   }
   function picture(p) {
@@ -117,10 +157,17 @@
     if (p.imageStyle === 'wide') return '<h2>' + esc(p.title) + '</h2><div class="wide-art">' + img + '</div>';
     return '<div class="head"><div class="art">' + img + '</div><h2>' + esc(p.title) + '</h2></div>';
   }
+  function setPageLanguage() {
+    var l = lang();
+    document.documentElement.lang = l;
+    var d = document.getElementById('disclaimer');
+    if (d) d.textContent = T('disclaimer');
+  }
 
   /* ---------- Screens ---------- */
   function render() {
     stopSpeech();
+    setPageLanguage();
     if (!S.id) { renderHome(); }
     else {
       var t = LESSONS[S.id], sc = screens(t)[S.screen];
@@ -143,8 +190,10 @@
     });
     var list = groups.map(function (g) {
       return '<div class="group"><h3>' + esc(g) + '</h3>' + bySpec[g].map(function (t) {
-        return '<button class="topic" data-lesson="' + esc(t.id) + '"><span class="ic"><img src="' + esc(t.icon) + '" alt=""></span>' +
-          '<span><b>' + esc(t.name) + '</b><small>' + esc(t.subtitle) + ' · about ' + esc(t.minutes || 3) + ' minutes</small></span></button>';
+        var mins = (TEXT[t.language] || TEXT.en).minutes.replace('{n}', t.minutes || 3);
+        return '<button class="topic" data-lesson="' + esc(t.id) + '"' + (t.language ? ' lang="' + esc(t.language) + '"' : '') + '>' +
+          '<span class="ic"><img src="' + esc(t.icon) + '" alt=""></span>' +
+          '<span><b>' + esc(t.name) + '</b><small>' + esc(t.subtitle) + ' · ' + esc(mins.charAt(0).toLowerCase() + mins.slice(1)) + '</small></span></button>';
       }).join('') + '</div>';
     }).join('');
     var soon = (CATALOG.comingSoon || []).length
@@ -162,11 +211,11 @@
 
   function renderIntro(t) {
     app.innerHTML = topBar(null) +
-      '<div class="card"><span class="eyebrow">About ' + esc(t.minutes || 3) + ' minutes</span>' +
+      '<div class="card"><span class="eyebrow">' + esc(T('minutes', { n: t.minutes || 3 })) + '</span>' +
       '<h2>' + esc(t.intro.title) + '</h2><p>' + esc(t.intro.text) + '</p>' +
-      '<p><b>How it works:</b> Each page covers a few key points, followed by one question focused on an important learning point.</p>' +
-      '<div class="actions"><button class="btn" data-go="next">Start lesson</button></div></div>' +
-      '<div class="actions"><button class="btn ghost" data-go="home">Choose a different lesson</button></div>';
+      '<p><b>' + esc(T('howTitle')) + '</b> ' + esc(T('how')) + '</p>' +
+      '<div class="actions"><button class="btn" data-go="next">' + esc(T('start')) + '</button></div></div>' +
+      '<div class="actions"><button class="btn ghost" data-go="home">' + esc(T('otherLesson')) + '</button></div>';
   }
 
   function renderLearn(t, i) {
@@ -174,8 +223,8 @@
     app.innerHTML = topBar(i + 1) +
       '<div class="card">' + picture(p) +
       '<ul class="points">' + (p.points || []).map(function (x) { return '<li><span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' +
-      '<div class="actions"><button class="btn" data-go="next">Continue</button></div></div>' +
-      '<div class="actions"><button class="btn ghost" data-go="back">Back</button></div>';
+      '<div class="actions"><button class="btn" data-go="next">' + esc(T('next')) + '</button></div></div>' +
+      '<div class="actions"><button class="btn ghost" data-go="back">' + esc(T('back')) + '</button></div>';
   }
 
   function renderCheck(t, i) {
@@ -194,14 +243,14 @@
     var fb = '';
     if (R.done) {
       fb = R.picked === right
-        ? '<div class="feedback ok" role="status"><strong>Correct.</strong><p>' + esc(Q.choices[right].feedback) + '</p></div>'
-        : '<div class="feedback no" role="status"><strong>The correct answer is: ' + esc(Q.choices[right].text) + '</strong><p>' + esc(Q.choices[R.picked].feedback) + '</p></div>';
+        ? '<div class="feedback ok" role="status"><strong>' + esc(T('correct')) + '</strong><p>' + esc(Q.choices[right].feedback) + '</p></div>'
+        : '<div class="feedback no" role="status"><strong>' + esc(T('answerIs')) + esc(Q.choices[right].text) + '</strong><p>' + esc(Q.choices[R.picked].feedback) + '</p></div>';
     }
     app.innerHTML = topBar(i + 1) +
-      '<div class="card"><span class="eyebrow">Question</span><h2>' + esc(Q.text) + '</h2>' +
+      '<div class="card"><span class="eyebrow">' + esc(T('question')) + '</span><h2>' + esc(Q.text) + '</h2>' +
       '<div class="opts">' + opts + '</div>' + fb +
-      (R.done ? '<div class="actions"><button class="btn" data-go="next">Continue</button></div>' : '') + '</div>' +
-      '<div class="actions"><button class="btn ghost" data-go="back">Review this page again</button></div>';
+      (R.done ? '<div class="actions"><button class="btn" data-go="next">' + esc(T('next')) + '</button></div>' : '') + '</div>' +
+      '<div class="actions"><button class="btn ghost" data-go="back">' + esc(T('reviewPage')) + '</button></div>';
   }
 
   function surveyLink(t, checked) {
@@ -215,47 +264,78 @@
     if (f.score) url.searchParams.set(f.score, String(score));
     if (f.total) url.searchParams.set(f.total, String(checked.length));
     if (f.detail) url.searchParams.set(f.detail, checked.map(function (x) { return x.r.correct ? 1 : 0; }).join(''));
-    return '<div class="callout"><b>Help us improve</b><span>' + esc(sv.description || '') + '</span>' +
+    return '<div class="callout"><b>' + esc(T('improve')) + '</b><span>' + esc(sv.description || '') + '</span>' +
       '<a class="btn" href="' + esc(url.toString()) + '" target="_blank" rel="noopener">' + esc(sv.buttonText || 'Take the survey') + '</a></div>';
   }
 
   function renderSummary(t) {
     var checked = t.pages.map(function (p, i) { return { p: p, r: S.results[i] }; }).filter(function (x) { return x.p.question; });
     var n = checked.filter(function (x) { return x.r.correct; }).length;
-    app.innerHTML = topBar(t.pages.length, 'Complete') +
-      '<div class="card"><span class="eyebrow">Summary</span><h2>You have completed the lesson</h2>' +
-      '<div class="score"><b>' + n + ' of ' + checked.length + '</b><span>questions answered correctly</span></div>' +
+    app.innerHTML = topBar(t.pages.length, T('complete')) +
+      '<div class="card"><span class="eyebrow">' + esc(T('summary')) + '</span><h2>' + esc(T('done')) + '</h2>' +
+      '<div class="score"><b>' + n + ' ' + esc(T('of')) + ' ' + checked.length + '</b><span>' + esc(T('answered')) + '</span></div>' +
       '<ul class="review">' + checked.map(function (x) {
         var label = x.p.question.reviewLabel || x.p.title;
-        return '<li class="' + (x.r.correct ? 'ok' : 'miss') + '"><span>' + esc(label) + '</span><span class="tag">' + (x.r.correct ? '✓ Correct' : 'Worth reviewing') + '</span></li>';
+        return '<li class="' + (x.r.correct ? 'ok' : 'miss') + '"><span>' + esc(label) + '</span><span class="tag">' + esc(x.r.correct ? T('tagOk') : T('tagMiss')) + '</span></li>';
       }).join('') + '</ul>' +
-      '<h3>Key points to remember</h3><ul class="points">' + (t.keyPoints || []).map(function (k) { return '<li><span>' + esc(k) + '</span></li>'; }).join('') + '</ul>' +
-      '<div class="callout"><b>Questions?</b><span>Please ask your nurse or care team before you leave.</span></div>' +
+      '<h3>' + esc(T('keyPoints')) + '</h3><ul class="points">' + (t.keyPoints || []).map(function (k) { return '<li><span>' + esc(k) + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="callout"><b>' + esc(T('questionsTitle')) + '</b><span>' + esc(T('questionsText')) + '</span></div>' +
       surveyLink(t, checked) +
-      '<div class="actions"><button class="btn" data-go="restart">Review the lesson again</button><button class="btn ghost" data-go="home">Choose another lesson</button></div></div>';
+      '<div class="actions"><button class="btn" data-go="restart">' + esc(T('restart')) + '</button><button class="btn ghost" data-go="home">' + esc(T('another')) + '</button></div></div>';
   }
 
-  /* ---------- Read aloud ---------- */
+  /* ---------- Read aloud ----------
+     Uses the device's built-in voices. Picks the most natural one available
+     (for example Apple "Enhanced"/"Premium", Google, or Microsoft "Natural" voices)
+     and avoids robotic or novelty voices. */
+  function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
+  if (canSpeak) {
+    loadVoices();
+    try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; }
+  }
+  function bestVoice(code) {
+    if (!voices.length) loadVoices();
+    var base = code.slice(0, 2).toLowerCase();
+    var list = voices.filter(function (v) { return (v.lang || '').toLowerCase().replace('_', '-').indexOf(base) === 0; });
+    if (!list.length) return null;
+    function score(v) {
+      var n = (v.name || '').toLowerCase(), l = (v.lang || '').toLowerCase().replace('_', '-'), s = 0;
+      if (/natural|neural/.test(n)) s += 60;
+      if (/premium/.test(n)) s += 55;
+      if (/enhanced|siri/.test(n)) s += 45;
+      if (/online/.test(n)) s += 20;
+      if (/google/.test(n)) s += 30;
+      if (/samantha|ava|allison|susan|zoe|evan|nathan|aria|jenny|guy|paulina|m[oó]nica|marisol|sabina|dalia|jorge|juan|francisca|elvira|alvaro|helena/.test(n)) s += 10;
+      if (base === 'en' && l === 'en-us') s += 6;
+      if (base === 'es' && (l === 'es-us' || l === 'es-mx')) s += 6;
+      if (/compact|espeak|eloquence|novelty|zarvox|whisper|wobble|trinoids|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|bad news|good news|albert|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|reed|sandy|flo|eddy/.test(n)) s -= 100;
+      return s;
+    }
+    return list.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
   function screenText() {
     if (!S.id) return '';
     var t = LESSONS[S.id], sc = screens(t)[S.screen];
     if (sc === 'intro') return t.intro.title + '. ' + t.intro.text;
-    if (sc === 'summary') return 'Key points to remember. ' + (t.keyPoints || []).join(' ');
+    if (sc === 'summary') return T('keyPoints') + '. ' + (t.keyPoints || []).join(' ');
     var p = t.pages[sc[1]];
     if (sc[0] === 'learn') return p.title + '. ' + (p.points || []).join(' ');
-    return p.question.text + ' ' + p.question.choices.map(function (c, k) { return 'Choice ' + String.fromCharCode(65 + k) + '. ' + c.text + '.'; }).join(' ');
+    return p.question.text + ' ' + p.question.choices.map(function (c, k) { return T('choice') + ' ' + String.fromCharCode(65 + k) + '. ' + c.text + '.'; }).join(' ');
   }
   function stopSpeech() { if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } speaking = false; }
   function syncListen() {
     var b = document.getElementById('listen');
-    if (b) { b.setAttribute('aria-pressed', speaking); b.innerHTML = speakerIcon() + ' ' + (speaking ? 'Stop' : 'Listen'); }
+    if (b) { b.setAttribute('aria-pressed', speaking); b.innerHTML = speakerIcon() + ' ' + esc(speaking ? T('stop') : T('listen')); }
   }
   function toggleSpeech() {
     if (!canSpeak) return;
     if (speaking) { stopSpeech(); syncListen(); return; }
     try {
+      var code = T('speech');
       var u = new SpeechSynthesisUtterance(screenText());
-      u.lang = 'en-US'; u.rate = 0.92;
+      var v = bestVoice(code);
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = code; }
+      u.rate = 0.95;
       u.onend = function () { speaking = false; syncListen(); };
       speechSynthesis.speak(u); speaking = true; syncListen();
     } catch (e) { speaking = false; syncListen(); }

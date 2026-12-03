@@ -1,0 +1,129 @@
+{
+  "language": "es",
+  "name": "Bronquiolitis (en español)",
+  "subtitle": "Para padres y cuidadores",
+  "icon": "airways.svg",
+  "minutes": 3,
+  "surveyName": "la bronquiolitis de mi niño",
+  "approval": { "approvedBy": "", "approvedDate": "", "translationReviewedBy": "" },
+  "intro": {
+    "title": "Bronquiolitis: lo que los padres deben saber",
+    "text": "Hoy le diagnosticaron bronquiolitis a su niño. Esta es una breve lección que explica qué es la bronquiolitis, qué esperar en los próximos días y cómo cuidar a su niño en casa."
+  },
+  "pages": [
+    {
+      "title": "¿Qué es la bronquiolitis?",
+      "image": "airways.svg",
+      "imageAlt": "Los pulmones, con inflamación en las vías respiratorias más pequeñas",
+      "points": [
+        "La bronquiolitis es una infección de los pulmones que es común en bebés y niños pequeños, especialmente en el invierno.",
+        "Es causada por un virus. El VSR (virus sincitial respiratorio) es una de las causas más comunes.",
+        "El virus causa inflamación y mucosidad en las vías respiratorias más pequeñas de los pulmones. Esto puede dificultar la respiración."
+      ],
+      "question": {
+        "text": "¿Qué causa la bronquiolitis?",
+        "reviewLabel": "Qué causa la bronquiolitis",
+        "choices": [
+          { "text": "Un virus", "correct": true, "feedback": "La bronquiolitis es causada por un virus, con mayor frecuencia el VSR." },
+          { "text": "Bacterias", "feedback": "Las bacterias causan algunas infecciones, pero la bronquiolitis es causada por un virus. Por eso los antibióticos no ayudan." },
+          { "text": "Alergias", "feedback": "Las alergias no causan la bronquiolitis. Es una infección causada por un virus." }
+        ]
+      }
+    },
+    {
+      "title": "Por qué no se usan antibióticos",
+      "image": "antibiotics-es.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Los antibióticos matan las bacterias. Los antibióticos no funcionan contra los virus.",
+      "points": [
+        "Los antibióticos solo funcionan contra las bacterias. No funcionan contra los virus.",
+        "La enfermedad tiene que seguir su curso. La mayoría de los niños sanos mejoran por sí solos.",
+        "El tratamiento se enfoca en aliviar los síntomas: succionar la nariz, ayudar a su niño a tomar líquidos y controlar la fiebre con los medicamentos que le recomiende su médico."
+      ],
+      "question": {
+        "text": "¿Por qué no le dieron antibióticos a su niño?",
+        "reviewLabel": "Por qué no se usan antibióticos",
+        "choices": [
+          { "text": "Los antibióticos no funcionan contra los virus", "correct": true, "feedback": "La bronquiolitis es causada por un virus, así que los antibióticos no ayudarían." },
+          { "text": "La enfermedad es demasiado leve para tratarla", "feedback": "Esta decisión no depende de qué tan enfermo esté su niño. Los antibióticos no funcionan contra el virus que causa la bronquiolitis." },
+          { "text": "Los antibióticos son solo para adultos", "feedback": "Los niños pueden tomar antibióticos para infecciones causadas por bacterias. La bronquiolitis es causada por un virus, así que los antibióticos no ayudarían." }
+        ]
+      }
+    },
+    {
+      "title": "Qué esperar",
+      "image": "timeline-bronchiolitis-es.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Los síntomas aumentan, suelen ser peores alrededor del día 4 a 5 y luego mejoran poco a poco",
+      "points": [
+        "La bronquiolitis a menudo empieza como un resfriado, con la nariz tapada o con mocos y tos.",
+        "Los síntomas suelen ser peores alrededor del día 4 a 5 de la enfermedad y luego mejoran poco a poco.",
+        "La tos y la nariz tapada pueden durar de 3 a 4 semanas. El sueño y la alimentación también pueden tardar de 3 a 4 semanas en volver a la normalidad."
+      ],
+      "question": {
+        "text": "¿Cuándo suelen ser peores los síntomas de la bronquiolitis?",
+        "reviewLabel": "Cuándo son peores los síntomas",
+        "choices": [
+          { "text": "Alrededor del día 4 a 5 de la enfermedad", "correct": true, "feedback": "Los síntomas suelen aumentar durante los primeros días, son peores alrededor del día 4 a 5 y luego mejoran poco a poco." },
+          { "text": "El primer día de la enfermedad", "feedback": "La bronquiolitis a menudo empieza como un resfriado leve. Los síntomas suelen aumentar durante varios días y son peores alrededor del día 4 a 5." },
+          { "text": "Después de 3 a 4 semanas", "feedback": "Para las 3 a 4 semanas, la mayoría de los niños están mucho mejor, aunque la tos o la nariz tapada pueden continuar. Los síntomas suelen ser peores alrededor del día 4 a 5." }
+        ]
+      }
+    },
+    {
+      "title": "Cómo limpiar la nariz de su niño",
+      "image": "bulb-syringe.svg",
+      "imageAlt": "Una perilla de succión y gotas de solución salina",
+      "points": [
+        "Los bebés respiran principalmente por la nariz, así que una nariz tapada puede dificultar la respiración y la alimentación.",
+        "Ponga unas gotas de solución salina en cada fosa nasal y luego saque la mucosidad con cuidado usando una perilla de succión o un aspirador nasal.",
+        "Limpie la nariz cuando sea necesario, especialmente antes de comer y antes de dormir. Succionar con demasiada frecuencia puede irritar la nariz."
+      ],
+      "question": {
+        "text": "¿Por dónde respiran principalmente los bebés?",
+        "reviewLabel": "Por qué es importante una nariz limpia",
+        "choices": [
+          { "text": "Por la nariz", "correct": true, "feedback": "Los bebés respiran principalmente por la nariz. Una nariz tapada por la bronquiolitis puede dificultar la respiración y la alimentación; por eso es importante succionar y mantener la nariz limpia." },
+          { "text": "Por la boca", "feedback": "Los bebés respiran principalmente por la nariz, no por la boca. Una nariz tapada por la bronquiolitis puede dificultar la respiración y la alimentación; por eso es importante succionar y mantener la nariz limpia." },
+          { "text": "Por la nariz y la boca por igual", "feedback": "Los bebés respiran principalmente por la nariz. Una nariz tapada por la bronquiolitis puede dificultar la respiración y la alimentación; por eso es importante succionar y mantener la nariz limpia." }
+        ]
+      }
+    },
+    {
+      "title": "Líquidos y medicina para la fiebre",
+      "image": "fluids-fever.svg",
+      "imageAlt": "Un biberón y un frasco de medicina para la fiebre",
+      "points": [
+        "Ofrézcale pequeñas cantidades de líquido con frecuencia. Las comidas pequeñas y frecuentes son más fáciles cuando le cuesta respirar.",
+        "Para la fiebre o la irritabilidad, puede darle acetaminofén (Tylenol) según las indicaciones del médico de su niño. El ibuprofeno (Motrin, Advil) es solo para niños de 6 meses o más.",
+        "Use la dosis recomendada en el paquete o la dosis que le dio el médico de su niño. Nunca les dé aspirina a los niños."
+      ],
+      "question": {
+        "text": "A su bebé lo evaluó un médico y le diagnosticó bronquiolitis. ¿Qué medicina para la fiebre es segura para su bebé?",
+        "reviewLabel": "Cómo elegir una medicina para la fiebre",
+        "choices": [
+          { "text": "Ibuprofeno (Motrin, Advil)", "feedback": "Solo use ibuprofeno si su médico le indicó que es seguro. Nunca use ibuprofeno en niños menores de 6 meses." },
+          { "text": "Acetaminofén (Tylenol)", "correct": true, "feedback": "El acetaminofén se puede usar en bebés más pequeños cuando lo indica el médico de su niño." },
+          { "text": "Las dos tienen el mismo límite de edad", "feedback": "No. El ibuprofeno es solo para niños de 6 meses o más. El acetaminofén se puede usar en bebés más pequeños según las indicaciones del médico de su niño." }
+        ]
+      }
+    },
+    {
+      "title": "Sus próximos pasos",
+      "image": "discharge-papers.svg",
+      "imageAlt": "Sus papeles de alta",
+      "points": [
+        "Haga una cita de seguimiento con el médico de su niño, como indican sus papeles de alta.",
+        "Sus papeles de alta indican las señales de alarma a las que debe estar atento. Guárdelos donde pueda encontrarlos fácilmente.",
+        "Si tiene preguntas, hable con su enfermera o con el equipo médico antes de irse."
+      ]
+    }
+  ],
+  "keyPoints": [
+    "La bronquiolitis es causada por un virus, así que los antibióticos no ayudan.",
+    "Los síntomas suelen ser peores alrededor del día 4 a 5. La tos puede durar de 3 a 4 semanas.",
+    "Los bebés respiran principalmente por la nariz. Use solución salina y succión para mantenerla limpia cuando sea necesario.",
+    "Ofrézcale líquidos en pequeñas cantidades con frecuencia. Use la medicina para la fiebre según las indicaciones del médico de su niño.",
+    "Sus señales de alarma están en sus papeles de alta."
+  ]
+}

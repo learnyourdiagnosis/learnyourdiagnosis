@@ -1,6 +1,7 @@
 {
   "lessons": [
     { "id": "bronchiolitis", "specialty": "Pediatrics", "status": "live" },
+    { "id": "bronchiolitis-es", "specialty": "Pediatrics", "status": "draft" },
     { "id": "uti", "specialty": "General", "status": "draft" },
     { "id": "common-cold", "specialty": "General", "status": "draft" }
   ],
