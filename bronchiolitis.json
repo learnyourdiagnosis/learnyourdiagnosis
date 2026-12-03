@@ -1,0 +1,128 @@
+{
+  "name": "Bronchiolitis",
+  "subtitle": "For parents and caregivers",
+  "icon": "images/airways.svg",
+  "minutes": 3,
+  "surveyName": "my child's bronchiolitis",
+  "approval": { "approvedBy": "", "approvedDate": "" },
+  "intro": {
+    "title": "Bronchiolitis: What Parents Should Know",
+    "text": "Your child was diagnosed with bronchiolitis today. This is a brief lesson explaining what bronchiolitis is, what to expect over the coming days, and how to care for your child at home."
+  },
+  "pages": [
+    {
+      "title": "What is bronchiolitis?",
+      "image": "images/airways.svg",
+      "imageAlt": "The lungs, with swelling in the smallest airways",
+      "points": [
+        "Bronchiolitis is a lung infection that is common in babies and young children, especially in the winter.",
+        "It is caused by a virus. RSV (respiratory syncytial virus) is one of the most common causes.",
+        "The virus causes swelling and mucus in the smaller airways of the lungs. This can make breathing harder."
+      ],
+      "question": {
+        "text": "What causes bronchiolitis?",
+        "reviewLabel": "What causes bronchiolitis",
+        "choices": [
+          { "text": "A virus", "correct": true, "feedback": "Bronchiolitis is caused by a virus, most often RSV." },
+          { "text": "Bacteria", "feedback": "Bacteria cause some infections, but bronchiolitis is caused by a virus. This is why antibiotics do not help." },
+          { "text": "Allergies", "feedback": "Allergies do not cause bronchiolitis. It is an infection caused by a virus." }
+        ]
+      }
+    },
+    {
+      "title": "Why antibiotics are not used",
+      "image": "images/antibiotics.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Antibiotics kill bacteria. Antibiotics do not work on viruses.",
+      "points": [
+        "Antibiotics only work against bacteria. They do not work against viruses.",
+        "The illness needs to run its course. Most healthy children get better on their own.",
+        "Treatment focuses on easing symptoms: suctioning the nose, helping your child drink, and managing fever with the medications recommended by your physician."
+      ],
+      "question": {
+        "text": "Why was your child not given antibiotics?",
+        "reviewLabel": "Why antibiotics are not used",
+        "choices": [
+          { "text": "Antibiotics do not work against viruses", "correct": true, "feedback": "Bronchiolitis is caused by a virus, so antibiotics would not help." },
+          { "text": "The illness is too mild to treat", "feedback": "This decision is not about how sick your child is. Antibiotics do not work against the virus that causes bronchiolitis." },
+          { "text": "Antibiotics are only for adults", "feedback": "Children can take antibiotics for bacterial infections. Bronchiolitis is caused by a virus, so antibiotics would not help." }
+        ]
+      }
+    },
+    {
+      "title": "What to expect",
+      "image": "images/timeline-bronchiolitis.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Symptoms build and are usually worst around day 4 to 5, then slowly improve",
+      "points": [
+        "Bronchiolitis often starts like a cold, with a stuffy, runny nose and a cough.",
+        "Symptoms are usually at their worst around day 4 to 5 of the illness, then slowly improve.",
+        "A cough and stuffy nose can last 3 to 4 weeks. Sleeping and eating may also take 3 to 4 weeks to return to normal."
+      ],
+      "question": {
+        "text": "When do bronchiolitis symptoms usually peak?",
+        "reviewLabel": "When symptoms peak",
+        "choices": [
+          { "text": "Around day 4 to 5 of the illness", "correct": true, "feedback": "Symptoms usually build over the first few days, are worst around day 4 to 5, then slowly improve." },
+          { "text": "On the first day of the illness", "feedback": "Bronchiolitis often starts like a mild cold. Symptoms usually build over several days and are worst around day 4 to 5." },
+          { "text": "After 3 to 4 weeks", "feedback": "By 3 to 4 weeks, most children are much better, though a cough or stuffy nose can linger. Symptoms are usually worst around day 4 to 5." }
+        ]
+      }
+    },
+    {
+      "title": "Clearing your child's nose",
+      "image": "images/bulb-syringe.svg",
+      "imageAlt": "A bulb syringe and saline drops",
+      "points": [
+        "Babies breathe mostly through their nose, so a stuffy nose can make breathing and feeding harder.",
+        "Put a few saline drops in each nostril, then gently remove mucus with a bulb syringe or nasal suction.",
+        "Clear the nose when needed, especially before feeding and before sleep. Suctioning too often can irritate the nose."
+      ],
+      "question": {
+        "text": "How do babies mostly breathe?",
+        "reviewLabel": "Why a clear nose matters",
+        "choices": [
+          { "text": "Through their nose", "correct": true, "feedback": "Babies breathe mostly through their nose. A stuffy nose from bronchiolitis can make breathing and feeding harder, which is why it is important to suction and keep the nose clear." },
+          { "text": "Through their mouth", "feedback": "Babies breathe mostly through their nose, not their mouth. A stuffy nose from bronchiolitis can make breathing and feeding harder, which is why it is important to suction and keep the nose clear." },
+          { "text": "Equally through their nose and mouth", "feedback": "Babies breathe mostly through their nose. A stuffy nose from bronchiolitis can make breathing and feeding harder, which is why it is important to suction and keep the nose clear." }
+        ]
+      }
+    },
+    {
+      "title": "Fluids and fever medicine",
+      "image": "images/fluids-fever.svg",
+      "imageAlt": "A baby bottle and a fever medicine bottle",
+      "points": [
+        "Offer small amounts to drink often. Small, frequent feedings are easier when breathing is hard.",
+        "For fever or fussiness, acetaminophen (Tylenol) may be given as directed by your child's provider. Ibuprofen (Motrin, Advil) is only for children 6 months and older.",
+        "Use the recommended dose on the package or the dose your child's provider gave you. Never give aspirin to children."
+      ],
+      "question": {
+        "text": "Your baby was evaluated by a physician and diagnosed with bronchiolitis. Which fever medicine is safe for them?",
+        "reviewLabel": "Choosing a fever medicine",
+        "choices": [
+          { "text": "Ibuprofen (Motrin, Advil)", "feedback": "Only use ibuprofen if your provider recommended that it is safe to use. Never use ibuprofen in children younger than 6 months." },
+          { "text": "Acetaminophen (Tylenol)", "correct": true, "feedback": "Acetaminophen can be used in younger babies when directed by your child's provider." },
+          { "text": "Both have the same age limit", "feedback": "They do not. Ibuprofen is only for children 6 months and older. Acetaminophen may be used in younger babies as directed by your child's provider." }
+        ]
+      }
+    },
+    {
+      "title": "Your next steps",
+      "image": "images/discharge-papers.svg",
+      "imageAlt": "Your discharge papers",
+      "points": [
+        "Make a follow-up appointment with your child's doctor, as your discharge papers instruct.",
+        "Your discharge papers list the warning signs to watch for. Keep them where you can find them easily.",
+        "If you have questions, ask your nurse or care team before you leave."
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Bronchiolitis is caused by a virus, so antibiotics do not help.",
+    "Symptoms are usually worst around day 4 to 5. A cough can last 3 to 4 weeks.",
+    "Babies breathe mostly through their nose. Use saline and suction to keep it clear when needed.",
+    "Offer small, frequent drinks. Use fever medicine as directed by your child's provider.",
+    "Your warning signs are listed in your discharge papers."
+  ]
+}

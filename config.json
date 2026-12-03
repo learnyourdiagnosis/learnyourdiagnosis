@@ -1,0 +1,14 @@
+{
+  "survey": {
+    "enabled": false,
+    "url": "",
+    "buttonText": "Take a 1-minute survey",
+    "description": "Help us improve these lessons. The survey is optional and anonymous, and it does not affect your care.",
+    "fields": {
+      "lesson": "lesson",
+      "score": "quiz_score",
+      "total": "quiz_total",
+      "detail": "quiz_detail"
+    }
+  }
+}

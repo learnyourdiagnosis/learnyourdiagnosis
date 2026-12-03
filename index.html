@@ -1,9 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn Your Diagnosis</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:60px 20px">
-<h1>Learn Your Diagnosis</h1>
-<p>Patient education lessons are coming soon.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Your Diagnosis</title>
+<meta name="description" content="Short, interactive lessons that help patients and families understand common emergency department diagnoses.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite">
+  <p class="loading">Loading lessons…</p>
+</main>
+<noscript><p class="wrap note">This site needs JavaScript turned on to show the lessons.</p></noscript>
+<footer class="site-foot">
+  <p>Learn Your Diagnosis provides general education about common emergency department diagnoses. It does not replace your discharge instructions or advice from your healthcare provider.</p>
+</footer>
 </body>
 </html>

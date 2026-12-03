@@ -1,0 +1,8 @@
+{
+  "lessons": [
+    { "id": "bronchiolitis", "specialty": "Pediatrics", "status": "live" },
+    { "id": "uti", "specialty": "General", "status": "draft" },
+    { "id": "common-cold", "specialty": "General", "status": "draft" }
+  ],
+  "comingSoon": ["Diabetes", "Gastroenteritis (stomach illness)"]
+}

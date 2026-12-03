@@ -1,0 +1,109 @@
+{
+  "name": "Urinary tract infection (UTI)",
+  "subtitle": "Bladder infection",
+  "icon": "images/urinary-tract.svg",
+  "minutes": 3,
+  "surveyName": "my UTI",
+  "approval": { "approvedBy": "", "approvedDate": "" },
+  "intro": {
+    "title": "Urinary Tract Infection: What You Should Know",
+    "text": "You were diagnosed with a urinary tract infection (UTI) today. This lesson explains what a UTI is, how it is treated, and how to care for yourself at home."
+  },
+  "pages": [
+    {
+      "title": "What is a UTI?",
+      "image": "images/urinary-tract.svg",
+      "imageAlt": "The urinary tract, with bacteria in the bladder",
+      "points": [
+        "A UTI is an infection caused by bacteria in the urinary tract.",
+        "The urinary tract includes the kidneys, the bladder, and the tubes that carry urine.",
+        "Most UTIs affect the bladder. Common symptoms include burning with urination and needing to urinate often."
+      ],
+      "question": {
+        "text": "What causes a UTI?",
+        "reviewLabel": "What causes a UTI",
+        "choices": [
+          { "text": "Bacteria", "correct": true, "feedback": "Bacteria enter the urinary tract and cause the infection." },
+          { "text": "A virus", "feedback": "Viruses cause illnesses such as colds and the flu. A UTI is caused by bacteria, which is why antibiotics can treat it." },
+          { "text": "Drinking too much water", "feedback": "Water does not cause UTIs. Drinking water helps flush bacteria out of the bladder." }
+        ]
+      }
+    },
+    {
+      "title": "How antibiotics treat a UTI",
+      "image": "images/antibiotics.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Antibiotics kill bacteria. Antibiotics do not work on viruses.",
+      "points": [
+        "Antibiotics kill bacteria, so they are the treatment for a UTI.",
+        "Take every dose exactly as prescribed, even after you start to feel better.",
+        "Do not save leftover antibiotics or share them with anyone."
+      ],
+      "question": {
+        "text": "On day 2, you feel much better. What should you do with your antibiotics?",
+        "reviewLabel": "Finishing your antibiotics",
+        "choices": [
+          { "text": "Keep taking them as prescribed until they are finished", "correct": true, "feedback": "Finishing the full course helps clear all of the bacteria." },
+          { "text": "Stop taking them because I feel better", "feedback": "Feeling better means there are fewer bacteria, not none. Stopping early can allow the infection to return." },
+          { "text": "Save the rest for the next infection", "feedback": "Leftover pills are not a full treatment, and a future infection may need a different antibiotic. Finish them as prescribed." }
+        ]
+      }
+    },
+    {
+      "title": "What to expect",
+      "image": "images/timeline-uti.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Symptoms improve within 1 to 3 days of starting antibiotics; keep taking every dose until finished",
+      "points": [
+        "Most people begin to feel better within 1 to 3 days of starting antibiotics.",
+        "Keep taking your antibiotic until it is finished, even after symptoms improve.",
+        "If you were prescribed phenazopyridine (Pyridium or AZO) for bladder pain, it can turn your urine orange. This is an expected effect and can stain clothing."
+      ],
+      "question": {
+        "text": "After starting antibiotics, when do most people begin to feel better?",
+        "reviewLabel": "How soon you will feel better",
+        "choices": [
+          { "text": "Within 1 to 3 days", "correct": true, "feedback": "Continue taking the antibiotic even after you feel better." },
+          { "text": "Right after the first dose", "feedback": "Antibiotics need some time to work. It is common to still have symptoms on the first day." },
+          { "text": "After about 2 weeks", "feedback": "Most people improve much sooner, within 1 to 3 days of starting antibiotics." }
+        ]
+      }
+    },
+    {
+      "title": "Caring for yourself at home",
+      "image": "images/water.svg",
+      "imageAlt": "A glass of water",
+      "points": [
+        "Drink plenty of water to help flush bacteria from the bladder.",
+        "Urinate when you feel the urge. Do not hold it.",
+        "To help prevent future UTIs, urinate soon after sex, and women should wipe from front to back after using the toilet."
+      ],
+      "question": {
+        "text": "Urinating is painful. Which choice helps your body clear the infection?",
+        "reviewLabel": "Caring for yourself at home",
+        "choices": [
+          { "text": "Drink plenty of water and urinate when needed", "correct": true, "feedback": "More fluid means more urine, which helps flush bacteria out." },
+          { "text": "Drink less so I urinate less often", "feedback": "It is understandable to want to avoid the pain, but drinking less lets bacteria stay in the bladder longer. Drinking more helps you heal." },
+          { "text": "Hold my urine as long as possible", "feedback": "Holding urine gives bacteria more time to grow. Urinate when you feel the urge." }
+        ]
+      }
+    },
+    {
+      "title": "Your next steps",
+      "image": "images/discharge-papers.svg",
+      "imageAlt": "Your discharge papers",
+      "points": [
+        "Follow up with your doctor as your discharge papers instruct.",
+        "Your discharge papers list the warning signs to watch for. Keep them where you can find them easily.",
+        "If you have questions, ask your nurse or care team before you leave."
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A UTI is caused by bacteria.",
+    "Take every antibiotic dose, even after you feel better.",
+    "Most people feel better within 1 to 3 days.",
+    "Drink plenty of water and do not hold your urine.",
+    "Your warning signs are listed in your discharge papers."
+  ]
+}

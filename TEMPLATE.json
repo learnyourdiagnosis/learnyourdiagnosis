@@ -1,0 +1,47 @@
+{
+  "name": "Condition name (as patients would recognize it)",
+  "subtitle": "Short description, for example: For parents and caregivers",
+  "icon": "images/your-icon.svg",
+  "minutes": 3,
+  "surveyName": "my condition name",
+  "approval": { "approvedBy": "Physician name, MD", "approvedDate": "YYYY-MM-DD" },
+  "intro": {
+    "title": "Condition Name: What You Should Know",
+    "text": "One or two sentences telling the patient what this lesson covers."
+  },
+  "pages": [
+    {
+      "title": "Page title",
+      "image": "images/your-image.svg",
+      "imageAlt": "A short description of the picture, read aloud by screen readers",
+      "points": [
+        "First key point, one or two short sentences.",
+        "Second key point.",
+        "Third key point."
+      ],
+      "question": {
+        "text": "The question patients answer after reading this page?",
+        "reviewLabel": "Short label shown on the summary screen",
+        "choices": [
+          { "text": "The correct answer", "correct": true, "feedback": "Why this answer is correct." },
+          { "text": "A wrong answer", "feedback": "Why this answer is not correct." },
+          { "text": "Another wrong answer", "feedback": "Why this answer is not correct." }
+        ]
+      }
+    },
+    {
+      "title": "Your next steps",
+      "image": "images/discharge-papers.svg",
+      "imageAlt": "Your discharge papers",
+      "points": [
+        "Follow up with your doctor as your discharge papers instruct.",
+        "Your discharge papers list the warning signs to watch for. Keep them where you can find them easily.",
+        "If you have questions, ask your nurse or care team before you leave."
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Key point to remember.",
+    "Your warning signs are listed in your discharge papers."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Common cold (URI)",
+  "subtitle": "Upper respiratory infection",
+  "icon": "images/virus.svg",
+  "minutes": 3,
+  "surveyName": "my cold",
+  "approval": { "approvedBy": "", "approvedDate": "" },
+  "intro": {
+    "title": "The Common Cold: What You Should Know",
+    "text": "You were diagnosed with an upper respiratory infection (URI), also called a common cold. This lesson explains what causes it, why antibiotics are not used, and how to feel better at home."
+  },
+  "pages": [
+    {
+      "title": "What is a cold?",
+      "image": "images/virus.svg",
+      "imageAlt": "A virus",
+      "points": [
+        "A cold is an infection of the nose, throat, and upper airways caused by a virus. There are hundreds of different viruses that can cause the common cold.",
+        "Common symptoms include a stuffy or runny nose, sore throat, and cough.",
+        "Sometimes viral illnesses can also cause vomiting, diarrhea, and body aches.",
+        "Your body clears the virus on its own over time."
+      ],
+      "question": {
+        "text": "What causes a cold?",
+        "reviewLabel": "What causes a cold",
+        "choices": [
+          { "text": "A virus", "correct": true, "feedback": "Colds are caused by viruses, and the body clears them on its own." },
+          { "text": "Bacteria", "feedback": "Bacteria cause some infections, such as UTIs. A cold is caused by a virus." },
+          { "text": "Going outside with wet hair", "feedback": "Cold weather and wet hair do not cause colds. Viruses do, and they spread from person to person." }
+        ]
+      }
+    },
+    {
+      "title": "Why antibiotics are not used",
+      "image": "images/antibiotics.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Antibiotics kill bacteria. Antibiotics do not work on viruses.",
+      "points": [
+        "Antibiotics only work against bacteria. They do not work against viruses.",
+        "Antibiotics will not make a cold go away faster.",
+        "Antibiotics can cause side effects, such as an upset stomach or diarrhea.",
+        "If you are diagnosed with influenza (a specific viral illness), your physician may prescribe an antiviral medication."
+      ],
+      "question": {
+        "text": "Why were you not given antibiotics today?",
+        "reviewLabel": "Why antibiotics are not used",
+        "choices": [
+          { "text": "Antibiotics do not work against viruses", "correct": true, "feedback": "Antibiotics only work against bacteria, so they would not help a cold." },
+          { "text": "The hospital did not have any", "feedback": "That is not the reason. Antibiotics cannot kill viruses, so they would not help you." },
+          { "text": "My provider did not think I was sick", "feedback": "Your symptoms are real. Antibiotics simply do not work against the virus causing them." }
+        ]
+      }
+    },
+    {
+      "title": "What to expect",
+      "image": "images/timeline-common-cold.svg",
+      "imageStyle": "wide",
+      "imageAlt": "Symptoms are worst in the first days, improve by day 7 to 10, and a cough may last 2 to 3 weeks",
+      "points": [
+        "Symptoms are often worse in the first 2 to 3 days.",
+        "Most people feel better within 7 to 10 days.",
+        "A cough can last 2 to 3 weeks. This is common while the airways and your body heal."
+      ],
+      "question": {
+        "text": "How long does a cold usually last?",
+        "reviewLabel": "How long a cold lasts",
+        "choices": [
+          { "text": "About 7 to 10 days, and the cough may last longer", "correct": true, "feedback": "A lingering cough is common after the other symptoms improve." },
+          { "text": "About 1 day", "feedback": "Colds take longer to clear. Most last about 7 to 10 days." },
+          { "text": "It will not improve without antibiotics", "feedback": "The body clears the virus on its own. Most people feel better within 7 to 10 days." }
+        ]
+      }
+    },
+    {
+      "title": "Feeling better at home",
+      "image": "images/water.svg",
+      "imageAlt": "A glass of water",
+      "points": [
+        "Rest and drink plenty of fluids as your body heals from this infection.",
+        "Saline nose spray can ease congestion.",
+        "Use fever or pain medicine as directed by your provider or the package label."
+      ],
+      "question": {
+        "text": "Which choice helps you feel better while your body fights the virus?",
+        "reviewLabel": "What helps at home",
+        "choices": [
+          { "text": "Resting and drinking plenty of fluids", "correct": true, "feedback": "Rest and fluids help your body recover while it clears the virus." },
+          { "text": "Taking leftover antibiotics from a past illness", "feedback": "Antibiotics do not work against viruses and can cause side effects. Only take antibiotics prescribed for a current bacterial infection." },
+          { "text": "Keeping up your usual busy routine", "feedback": "Your body needs rest to recover. Pushing through can make you feel worse for longer." }
+        ]
+      }
+    },
+    {
+      "title": "Preventing the spread",
+      "image": "images/handwashing.svg",
+      "imageAlt": "A faucet and soap for washing hands",
+      "points": [
+        "Wash your hands often with soap and water, especially after coughing, sneezing, or blowing your nose.",
+        "Cover coughs and sneezes with a tissue or your elbow. Wearing a mask can also help limit the spread of the virus.",
+        "Avoid close contact with others, especially babies and older adults, while you are sick."
+      ],
+      "question": {
+        "text": "Which choice helps prevent spreading a cold to others?",
+        "reviewLabel": "Preventing the spread",
+        "choices": [
+          { "text": "Washing your hands often", "correct": true, "feedback": "Handwashing is one of the best ways to stop the virus from spreading." },
+          { "text": "Coughing into your hand", "feedback": "Coughing into your hand spreads germs to everything you touch. Cough into a tissue or your elbow instead." },
+          { "text": "Taking antibiotics", "feedback": "Antibiotics do not work against viruses and do not stop a cold from spreading." }
+        ]
+      }
+    },
+    {
+      "title": "Your next steps",
+      "image": "images/discharge-papers.svg",
+      "imageAlt": "Your discharge papers",
+      "points": [
+        "Follow up with your doctor as your discharge papers instruct.",
+        "Your discharge papers list the warning signs to watch for. Keep them where you can find them easily.",
+        "If you have questions, ask your nurse or care team before you leave."
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A cold is caused by a virus, so antibiotics do not help.",
+    "Most people feel better within 7 to 10 days. A cough can last longer.",
+    "Rest, fluids, and saline nose spray help you feel better.",
+    "Wash your hands often and cover coughs with your elbow.",
+    "Your warning signs are listed in your discharge papers."
+  ]
+}
