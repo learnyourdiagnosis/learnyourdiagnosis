@@ -5,6 +5,7 @@
   "icon": "airways.svg",
   "minutes": 3,
   "surveyName": "la bronquiolitis de mi niño",
+  "diagnosisName": "bronquiolitis",
   "approval": { "approvedBy": "", "approvedDate": "", "translationReviewedBy": "" },
   "intro": {
     "title": "Bronquiolitis: lo que los padres deben saber",

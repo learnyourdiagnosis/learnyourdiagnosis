@@ -4,6 +4,7 @@
   "icon": "airways.svg",
   "minutes": 3,
   "surveyName": "my child's bronchiolitis",
+  "diagnosisName": "bronchiolitis",
   "approval": { "approvedBy": "", "approvedDate": "" },
   "intro": {
     "title": "Bronchiolitis: What Parents Should Know",

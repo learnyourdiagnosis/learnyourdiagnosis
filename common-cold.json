@@ -4,6 +4,7 @@
   "icon": "virus.svg",
   "minutes": 3,
   "surveyName": "my cold",
+  "diagnosisName": "a common cold (upper respiratory infection)",
   "approval": { "approvedBy": "", "approvedDate": "" },
   "intro": {
     "title": "The Common Cold: What You Should Know",

@@ -4,6 +4,7 @@
   "icon": "your-icon.svg",
   "minutes": 3,
   "surveyName": "my condition name",
+  "diagnosisName": "condition name as it reads in: Were you or your child diagnosed with ___ during this visit?",
   "approval": { "approvedBy": "Physician name, MD", "approvedDate": "YYYY-MM-DD" },
   "intro": {
     "title": "Condition Name: What You Should Know",
