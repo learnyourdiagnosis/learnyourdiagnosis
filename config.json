@@ -1,6 +1,6 @@
 {
   "survey": {
     "enabled": false,
-    "endpoint": ""
+    "endpoint": "https://script.google.com/macros/s/AKfycbyYuKfy1n1KTjs0q6Ez2oIxkYAos5ceMmBo7eiP-4dBviXMQ2nG87BvN1Rq1UJez8aL/exec"
   }
 }
