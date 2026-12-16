@@ -16,7 +16,8 @@
   var ORDER = [];            // ids in catalog order
   var PREVIEW = null;        // id of a draft opened with ?preview=
   var S = { id: null, screen: 0, results: [], answers: {}, sent: false };
-  var SURVEY_TEST = false;   // ?surveytest=1 shows the survey before it is turned on; rows are marked as tests
+  var SURVEY_TEST = false;
+  var HOME_LANG = savedLang();  // language chosen with the English / Español switch   // ?surveytest=1 shows the survey before it is turned on; rows are marked as tests
   var canSpeak = 'speechSynthesis' in window;
   var speaking = false;
   var voices = [];
@@ -36,6 +37,10 @@
       choice: 'Choice', draft: '<b>Draft preview.</b> This lesson is not yet approved and is not listed on the site.',
       home: 'Learn Your Diagnosis home',
       disclaimer: 'Learn Your Diagnosis provides general education about common emergency department diagnoses. It does not replace your discharge instructions or advice from your healthcare provider.',
+      homeTitle: 'Learn about your diagnosis',
+      homeIntro: 'Select the condition you or your child were seen for today. Each lesson takes about 3 minutes.',
+      noLessons: 'No lessons are available yet.', comingSoon: 'Coming soon', englishOnly: 'Available in English only',
+      specialties: {},
       surveyTitle: 'Help us improve this lesson', surveyCtaText: 'Answer a few quick, anonymous questions. You can skip any question.',
       surveyButton: 'Take the quick survey',
       surveyStep: 'Quick survey · about 1 minute',
@@ -74,6 +79,10 @@
       choice: 'Opción', draft: '<b>Vista previa del borrador.</b> Esta lección aún no ha sido aprobada y no aparece en el sitio.',
       home: 'Inicio de Learn Your Diagnosis',
       disclaimer: 'Learn Your Diagnosis ofrece información general sobre diagnósticos comunes en la sala de emergencias. No reemplaza sus instrucciones de alta ni los consejos de su proveedor de salud.',
+      homeTitle: 'Aprenda sobre su diagnóstico',
+      homeIntro: 'Seleccione la condición por la que usted o su niño fueron atendidos hoy. Cada lección toma aproximadamente 3 minutos.',
+      noLessons: 'Todavía no hay lecciones en español.', comingSoon: 'Próximamente', englishOnly: 'Disponibles solo en inglés',
+      specialties: { Pediatrics: 'Pediatría', General: 'General', 'Internal Medicine': 'Medicina interna' },
       surveyTitle: 'Ayúdenos a mejorar esta lección', surveyCtaText: 'Responda unas preguntas rápidas y anónimas. Puede saltar cualquier pregunta.',
       surveyButton: 'Responder la encuesta rápida',
       surveyStep: 'Encuesta rápida · aproximadamente 1 minuto',
@@ -100,7 +109,34 @@
       previewBanner: '<b>Vista previa de la encuesta.</b> No se guarda ninguna respuesta.'
     }
   };
-  function lang() { var t = S.id && LESSONS[S.id]; return (t && TEXT[t.language]) ? t.language : 'en'; }
+  function lang() {
+    var t = S.id && LESSONS[S.id];
+    if (t) return TEXT[t.language] ? t.language : 'en';
+    return TEXT[HOME_LANG] ? HOME_LANG : 'en';
+  }
+  function savedLang() {
+    try { var v = localStorage.getItem('lyd-lang'); if (v === 'en' || v === 'es') return v; } catch (e) {}
+    return /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  }
+  function lessonLang(t) { return t.language === 'es' ? 'es' : 'en'; }
+  function counterpart(t) {           // the same lesson in the other language, if there is one
+    var id = lessonLang(t) === 'es' ? t.id.replace(/-es$/, '') : t.id + '-es';
+    return id !== t.id && LESSONS[id] ? id : null;
+  }
+  function hasBothLanguages() {
+    var seen = {};
+    ORDER.forEach(function (id) { seen[lessonLang(LESSONS[id])] = true; });
+    return seen.en && seen.es;
+  }
+  function langToggle() {
+    if (!hasBothLanguages()) return '';
+    var cur = lang();
+    return '<div class="lang-toggle" role="group" aria-label="Language / Idioma">' +
+      [['en', 'English', 'EN'], ['es', 'Español', 'ES']].map(function (o) {
+        return '<button lang="' + o[0] + '" data-setlang="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '" aria-label="' + o[1] + '">' +
+          '<span class="long">' + o[1] + '</span><span class="short" aria-hidden="true">' + o[2] + '</span></button>';
+      }).join('') + '</div>';
+  }
   function T(key, vars) {
     var s = TEXT[lang()][key] || TEXT.en[key] || '';
     if (Array.isArray(s)) return s;
@@ -204,7 +240,8 @@
         '<div class="bar" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))" aria-hidden="true">' + bars + '</div></div>';
     }
     var draft = t.status === 'preview' ? '<p class="draft">' + T('draft') + '</p>' : '';
-    return '<div class="top">' + brand() + listen + '</div>' + draft + prog;
+    var toggle = (page === null && screens(t)[S.screen] === 'intro' && counterpart(t)) ? langToggle() : '';
+    return '<div class="top">' + brand() + '<div class="top-right">' + toggle + listen + '</div></div>' + draft + prog;
   }
   function picture(p) {
     if (!p.image) return '<h2>' + esc(p.title) + '</h2>';
@@ -238,31 +275,38 @@
   }
 
   function renderHome() {
-    var groups = [], bySpec = {};
+    var L = lang(), spec = T('specialties') || {};
+    var groups = [], bySpec = {}, englishOnly = [];
     ORDER.forEach(function (id) {
       var t = LESSONS[id]; if (t.status !== 'live') return;
+      if (lessonLang(t) !== L) {
+        if (L === 'es' && !counterpart(t)) englishOnly.push(t);   // no Spanish version yet: list it separately
+        return;
+      }
       if (!bySpec[t.specialty]) { bySpec[t.specialty] = []; groups.push(t.specialty); }
       bySpec[t.specialty].push(t);
     });
+    function card(t) {
+      var mins = (TEXT[t.language] || TEXT.en).minutes.replace('{n}', t.minutes || 3);
+      return '<button class="topic" data-lesson="' + esc(t.id) + '"' + (t.language ? ' lang="' + esc(t.language) + '"' : '') + '>' +
+        '<span class="ic"><img src="' + esc(t.icon) + '" alt=""></span>' +
+        '<span><b>' + esc(t.name) + '</b><small>' + esc(t.subtitle) + ' · ' + esc(mins.charAt(0).toLowerCase() + mins.slice(1)) + '</small></span></button>';
+    }
     var list = groups.map(function (g) {
-      return '<div class="group"><h3>' + esc(g) + '</h3>' + bySpec[g].map(function (t) {
-        var mins = (TEXT[t.language] || TEXT.en).minutes.replace('{n}', t.minutes || 3);
-        return '<button class="topic" data-lesson="' + esc(t.id) + '"' + (t.language ? ' lang="' + esc(t.language) + '"' : '') + '>' +
-          '<span class="ic"><img src="' + esc(t.icon) + '" alt=""></span>' +
-          '<span><b>' + esc(t.name) + '</b><small>' + esc(t.subtitle) + ' · ' + esc(mins.charAt(0).toLowerCase() + mins.slice(1)) + '</small></span></button>';
-      }).join('') + '</div>';
+      return '<div class="group"><h3>' + esc(spec[g] || g) + '</h3>' + bySpec[g].map(card).join('') + '</div>';
     }).join('');
-    var soon = (CATALOG.comingSoon || []).length
-      ? '<div class="group"><h3>Coming soon</h3>' + CATALOG.comingSoon.map(function (n) {
-          return '<button class="topic" disabled><span class="ic" aria-hidden="true"></span><span><b>' + esc(n) + '</b><small>Coming soon</small></span></button>';
+    var other = englishOnly.length ? '<div class="group"><h3>' + esc(T('englishOnly')) + '</h3>' + englishOnly.map(card).join('') + '</div>' : '';
+    var soon = (L === 'en' && (CATALOG.comingSoon || []).length)
+      ? '<div class="group"><h3>' + esc(T('comingSoon')) + '</h3>' + CATALOG.comingSoon.map(function (n) {
+          return '<button class="topic" disabled><span class="ic" aria-hidden="true"></span><span><b>' + esc(n) + '</b><small>' + esc(T('comingSoon')) + '</small></span></button>';
         }).join('') + '</div>' : '';
     var previewLink = PREVIEW && LESSONS[PREVIEW] && LESSONS[PREVIEW].status === 'preview'
       ? '<p class="draft"><b>Draft preview:</b> <a href="#' + esc(PREVIEW) + '">open ' + esc(LESSONS[PREVIEW].name) + '</a></p>' : '';
     app.innerHTML =
-      '<div class="top">' + brand() + '</div>' + previewLink +
-      '<div class="card"><h1>Learn about your diagnosis</h1>' +
-      '<p>Select the condition you or your child were seen for today. Each lesson takes about 3 minutes.</p>' +
-      (list || '<p>No lessons are available yet.</p>') + soon + '</div>';
+      '<div class="top home-top">' + brand() + '<div class="top-right">' + langToggle() + '</div></div>' + previewLink +
+      '<div class="card"><h1>' + esc(T('homeTitle')) + '</h1>' +
+      '<p>' + esc(T('homeIntro')) + '</p>' +
+      (list || '<p>' + esc(T('noLessons')) + '</p>') + other + soon + '</div>';
   }
 
   function renderIntro(t) {
@@ -469,6 +513,16 @@
 
   /* ---------- Events ---------- */
   app.addEventListener('click', function (e) {
+    var sl = e.target.closest('[data-setlang]');
+    if (sl) {
+      var v = sl.getAttribute('data-setlang');
+      HOME_LANG = v;
+      try { localStorage.setItem('lyd-lang', v); } catch (err) {}
+      var cur = S.id && LESSONS[S.id];
+      if (cur && lessonLang(cur) !== v && counterpart(cur)) startLesson(counterpart(cur));
+      else render();
+      return;
+    }
     var el = e.target.closest('[data-lesson]');
     if (el) { startLesson(el.getAttribute('data-lesson')); return; }
     if (e.target.closest('#listen')) { toggleSpeech(); return; }
